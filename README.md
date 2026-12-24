@@ -20,22 +20,35 @@ If already cloned, initialize it with:
 git submodule update --init --recursive
 ```
 
+## Local build preparation
+
+The upstream build script currently assumes a toolchain at `E:\\cricket-apk\\port\\third_party`. SOT now includes a helper to patch that path in your local submodule working tree:
+
+```powershell
+$env:SOT_THIRDPARTY = "D:\\AndroidPort\\third_party"
+.\tools\prepare-local-build.ps1
+```
+
+That directory must contain the upstream-required toolchain layout, including `tools\\android-sdk` (with NDK `27.2.12479018`), `tools\\jdk21`, `SDL2`, and `wgpu`. This helper edits only the local submodule checkout; it does not change the upstream repository or commit a patch to it. It does not download the toolchain or build the APK.
+
+The upstream build also needs a legitimate PC copy of the game, the Ghidra-generated function list, and the generated native code. Follow the upstream build instructions in [engine/android/README.md](https://github.com/Cleverdee/pop-sot-android/blob/main/README.md). The initial native build may take 20–60 minutes after prerequisites are ready.
+
 ## Status
 
 - [x] Create SOT repository and project documentation.
 - [x] Pin the upstream native Android engine as a source dependency.
-- [ ] Copy/vendor engine sources into the main repository (optional; submodule currently keeps upstream separate).
-- [ ] Rename the Android app/package to SOT.
-- [ ] Remove developer-specific absolute paths from build configuration.
+- [x] Add a local helper for overriding the upstream hardcoded toolchain path.
+- [ ] Make the complete toolchain setup reproducible without developer-specific folders.
+- [ ] Rename the Android app/package to SOT (after validating all package references).
 - [ ] Implement and verify streamlined first-run/direct-launch behavior.
 - [ ] Build and test an APK on physical ARM64 Android hardware.
 - [ ] Publish only after a successful build and device testing.
 
-**No APK has been built or tested from this repository yet.** Linking the engine is not the same as a successful build.
+**No APK has been built or tested from this repository yet.** The helper is a source-level preparation step only; it is not evidence of a successful build.
 
 ## Game data
 
-Do not commit or redistribute POP.EXE, game archives, videos, audio, generated executable translations, or other proprietary game data. Use a legitimate copy of the PC game for local testing and follow the upstream build instructions in [engine/android/README.md](https://github.com/Cleverdee/pop-sot-android/blob/main/android/README.md).
+Do not commit or redistribute `POP.EXE`, game archives, videos, audio, generated executable translations, or other proprietary game data. Use a legitimate copy of the PC game for local testing.
 
 ## Disclaimer
 
