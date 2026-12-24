@@ -33,11 +33,16 @@ That directory must contain the upstream-required toolchain layout, including `t
 
 The upstream build also needs a legitimate PC copy of the game, the Ghidra-generated function list, and the generated native code. Follow the upstream build instructions in [engine/android/README.md](https://github.com/Cleverdee/pop-sot-android/blob/main/android/README.md). The initial native build may take 20–60 minutes after prerequisites are ready.
 
+## Automated source checks
+
+GitHub Actions now checks that the pinned engine files exist, parses the PowerShell helper/build scripts, and verifies that the named proprietary game assets are not tracked. This is a source-integrity check only; it does not generate the Ghidra translation or compile an APK.
+
 ## Status
 
 - [x] Create SOT repository and project documentation.
 - [x] Pin the upstream native Android engine as a source dependency.
 - [x] Add a local helper for overriding the upstream hardcoded toolchain path.\n- [x] Add a PowerShell prerequisite checker for the local native build environment.
+- [x] Add Windows CI checks for source layout, PowerShell syntax, and tracked game-asset names.
 - [ ] Make the complete toolchain setup reproducible without developer-specific folders.
 - [ ] Rename the Android app/package to SOT (after validating all package references).
 - [ ] Implement and verify streamlined first-run/direct-launch behavior.
