@@ -2,31 +2,41 @@
 
 An independent community project exploring a native Android port of **Prince of Persia: The Sands of Time**.
 
-> **Unofficial project:** Not affiliated with or endorsed by Ubisoft. *Prince of Persia* and *The Sands of Time* are trademarks and copyrighted works of their respective owners.
+> Unofficial, non-commercial project; not affiliated with or endorsed by Ubisoft. The game and its assets remain the property of their respective rights holders.
 
-## Project status
+## Engine dependency
 
-**Early setup — engine integration and Android builds are not complete yet.**
+The upstream native Android port is linked as the Git submodule at [engine/](https://github.com/Cleverdee/pop-sot-android). It uses static recompilation and an Android compatibility layer rather than an emulator. Its MIT license and notices are retained inside the submodule.
 
-The intended direction is a single Android app with native ARM64 execution, touch controls, and a streamlined launch flow. The implementation will be based on publicly available engine-port work, with attribution and license notices preserved.
+Clone this repository with submodules enabled:
 
-## Engine research
+```sh
+git clone --recurse-submodules https://github.com/Sim-Gamelab/SOT.git
+```
 
-The existing [pop-sot-android project by Cleverdee](https://github.com/Cleverdee/pop-sot-android) describes a native Android port using static recompilation and a compatibility layer rather than running the game in an emulator. Review its source and license before reusing or adapting any code.
+If already cloned, initialize it with:
+
+```sh
+git submodule update --init --recursive
+```
+
+## Status
+
+- [x] Create SOT repository and project documentation.
+- [x] Pin the upstream native Android engine as a source dependency.
+- [ ] Copy/vendor engine sources into the main repository (optional; submodule currently keeps upstream separate).
+- [ ] Rename the Android app/package to SOT.
+- [ ] Remove developer-specific absolute paths from build configuration.
+- [ ] Implement and verify streamlined first-run/direct-launch behavior.
+- [ ] Build and test an APK on physical ARM64 Android hardware.
+- [ ] Publish only after a successful build and device testing.
+
+**No APK has been built or tested from this repository yet.** Linking the engine is not the same as a successful build.
 
 ## Game data
 
-This repository must not contain the original game executable, archives, videos, audio, or other copyrighted game assets. Testing requires a legitimate copy of the PC game supplied by the user. Never upload or redistribute those files here.
+Do not commit or redistribute POP.EXE, game archives, videos, audio, generated executable translations, or other proprietary game data. Use a legitimate copy of the PC game for local testing and follow the upstream build instructions in [engine/android/README.md](https://github.com/Cleverdee/pop-sot-android/blob/main/android/README.md).
 
-## Planned milestones
+## Disclaimer
 
-- [ ] Review upstream source, license, build prerequisites, and Android packaging.
-- [ ] Establish a reproducible ARM64 Android build.
-- [ ] Adapt package identity and SOT branding while preserving required notices.
-- [ ] Test game-data loading and launch flow.
-- [ ] Test touch controls and performance on real Android devices.
-- [ ] Publish an APK only after a successful build and device testing.
-
-## Contributions
-
-Keep changes focused, document the source of reused code, and do not commit proprietary game data, generated executable translations, signing keys, or secrets.
+SOT is an unofficial community project. *Prince of Persia* and *The Sands of Time* are trademarks and copyrighted works of their respective owners.
