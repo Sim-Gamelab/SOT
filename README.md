@@ -29,9 +29,9 @@ $env:SOT_THIRDPARTY = "D:\\AndroidPort\\third_party"
 .\tools\prepare-local-build.ps1
 ```
 
-That directory must contain the upstream-required toolchain layout, including `tools\\android-sdk` (with NDK `27.2.12479018`), `tools\\jdk21`, `SDL2`, and `wgpu`. This helper edits only the local submodule checkout; it does not change the upstream repository or commit a patch to it. It does not download the toolchain or build the APK. Run ` .\\tools\\check-build-prerequisites.ps1` from the SOT repository root to list missing local prerequisites before attempting a build.
+That directory must contain the upstream-required toolchain layout, including `tools\\android-sdk` (with NDK `27.2.12479018`), `tools\\jdk21`, `SDL2`, and `wgpu`. This helper edits only the local submodule checkout; it does not change the upstream repository or commit a patch to it. It does not download the toolchain or build the APK. Run `.\\tools\\check-build-prerequisites.ps1` from the SOT repository root to list missing local prerequisites before attempting a build.
 
-The upstream build also needs a legitimate PC copy of the game, the Ghidra-generated function list, and the generated native code. Follow the upstream build instructions in [engine/android/README.md](https://github.com/Cleverdee/pop-sot-android/blob/main/README.md). The initial native build may take 20–60 minutes after prerequisites are ready.
+The upstream build also needs a legitimate PC copy of the game, the Ghidra-generated function list, and the generated native code. Follow the upstream build instructions in [engine/android/README.md](https://github.com/Cleverdee/pop-sot-android/blob/main/android/README.md). The initial native build may take 20–60 minutes after prerequisites are ready.
 
 ## Status
 
