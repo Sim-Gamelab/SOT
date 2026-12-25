@@ -1,8 +1,15 @@
-# SOT — Sands of Time (Unofficial Android Port)
+# SOT: Prince of Persia: The Sands of Time Android Port (Unofficial)
 
-An independent community project exploring a native Android port of **Prince of Persia: The Sands of Time**.
+**SOT** is an independent, open-source community project working on a native **ARM64 Android port** of **Prince of Persia: The Sands of Time** (PC version). It builds on the [pop-sot-android](https://github.com/Cleverdee/pop-sot-android) engine, which uses static recompilation instead of an emulator.
 
-> Unofficial, non-commercial project; not affiliated with or endorsed by Ubisoft. The game and its assets remain the property of their respective rights holders.
+> Unofficial, non-commercial project; not affiliated with or endorsed by Ubisoft. The game and its assets remain the property of their respective rights holders. No game files are included: you need your own legitimate PC copy.
+
+| | |
+|---|---|
+| Platform | Android (ARM64) |
+| Target test device | Samsung Galaxy A16 5G (4 GB RAM) |
+| Method | Static recompilation, no emulator |
+| Status | In development, see [Status](#status) |
 
 ## Engine dependency
 
@@ -11,7 +18,7 @@ The upstream native Android port is linked as the Git submodule at [engine/](htt
 Clone this repository with submodules enabled:
 
 ```sh
-git clone --recurse-submodules https://github.com/Sim-Gamelab/SOT.git
+git clone --recurse-submodules https://github.com/simgamelabs/SOT.git
 ```
 
 If already cloned, initialize it with:
@@ -41,7 +48,8 @@ GitHub Actions now checks that the pinned engine files exist, parses the PowerSh
 
 - [x] Create SOT repository and project documentation.
 - [x] Pin the upstream native Android engine as a source dependency.
-- [x] Add a local helper for overriding the upstream hardcoded toolchain path.\n- [x] Add a PowerShell prerequisite checker for the local native build environment.
+- [x] Add a local helper for overriding the upstream hardcoded toolchain path.
+- [x] Add a PowerShell prerequisite checker for the local native build environment.
 - [x] Add Windows CI checks for source layout, PowerShell syntax, and tracked game-asset names.
 - [ ] Make the complete toolchain setup reproducible without developer-specific folders.
 - [ ] Rename the Android app/package to SOT (after validating all package references).
