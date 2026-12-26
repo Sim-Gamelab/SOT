@@ -7,7 +7,6 @@
 | | |
 |---|---|
 | Platform | Android (ARM64) |
-| Target test device | Samsung Galaxy A16 5G (4 GB RAM) |
 | Method | Static recompilation, no emulator |
 | Status | In development, see [Status](#status) |
 
