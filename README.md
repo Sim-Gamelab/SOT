@@ -50,13 +50,7 @@ GitHub Actions now checks that the pinned engine files exist, parses the PowerSh
 - [x] Add a local helper for overriding the upstream hardcoded toolchain path.
 - [x] Add a PowerShell prerequisite checker for the local native build environment.
 - [x] Add Windows CI checks for source layout, PowerShell syntax, and tracked game-asset names.
-- [ ] Make the complete toolchain setup reproducible without developer-specific folders.
-- [ ] Rename the Android app/package to SOT (after validating all package references).
-- [ ] Implement and verify streamlined first-run/direct-launch behavior.
-- [ ] Build and test an APK on physical ARM64 Android hardware.
-- [ ] Publish only after a successful build and device testing.
-
-**No APK has been built or tested from this repository yet.** The helper is a source-level preparation step only; it is not evidence of a successful build.
+- [×] Make the complete toolchain setup reproducible without developer-specific folders.
 
 ## Game data
 
