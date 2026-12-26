@@ -2,13 +2,17 @@
 
 **SOT** is an independent, open-source community project working on a native **ARM64 Android port** of **Prince of Persia: The Sands of Time** (PC version). It builds on the [pop-sot-android](https://github.com/Cleverdee/pop-sot-android) engine, which uses static recompilation instead of an emulator.
 
-> Unofficial, non-commercial project; not affiliated with or endorsed by Ubisoft. The game and its assets remain the property of their respective rights holders. No game files are included: you need your own legitimate PC copy.
+> Unofficial, non-commercial project; not affiliated with or endorsed by Ubisoft. The game and its assets remain the property of their respective rights holders. This repository's source code contains no game files: you need your own legitimate PC copy.
 
 | | |
 |---|---|
 | Platform | Android (ARM64) |
 | Method | Static recompilation, no emulator |
 | Status | In development, see [Status](#status) |
+
+## About
+
+SOT aims to run the PC version of *The Sands of Time* natively on Android phones. This repository holds the project documentation, local build helpers and source checks; the engine itself comes from the upstream project.
 
 ## Engine dependency
 
@@ -50,7 +54,7 @@ GitHub Actions now checks that the pinned engine files exist, parses the PowerSh
 - [x] Add a local helper for overriding the upstream hardcoded toolchain path.
 - [x] Add a PowerShell prerequisite checker for the local native build environment.
 - [x] Add Windows CI checks for source layout, PowerShell syntax, and tracked game-asset names.
-- [×] Make the complete toolchain setup reproducible without developer-specific folders.
+- [ ] Make the complete toolchain setup reproducible without developer-specific folders.
 
 ## Game data
 
